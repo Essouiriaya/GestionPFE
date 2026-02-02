@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_filiere_tree" model="ir.ui.view">
+        <field name="name">gestion_pfe.filiere.tree</field>
+        <field name="model">gestion_pfe.filiere</field>
+        <field name="arch" type="xml">
+            <tree string="Filières">
+                <field name="nom"/>
+                <field name="code"/>
+                <field name="departement_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_filiere_form" model="ir.ui.view">
+        <field name="name">gestion_pfe.filiere.form</field>
+        <field name="model">gestion_pfe.filiere</field>
+        <field name="arch" type="xml">
+            <form string="Filière">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="nom"/>
+                            <field name="code"/>
+                        </group>
+                        <group>
+                            <field name="departement_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Étudiants inscrits">
+                            <field name="etudiant_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="email"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_filiere_all" model="ir.actions.act_window">
+        <field name="name">Filières</field>
+        <field name="res_model">gestion_pfe.filiere</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_pfe_filiere" name="Filières" parent="menu_pfe_departement" action="action_filiere_all" sequence="20"/>
+</odoo>

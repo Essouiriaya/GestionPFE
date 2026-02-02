@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_enseignant_tree" model="ir.ui.view">
+        <field name="name">gestion_pfe.enseignant.tree</field>
+        <field name="model">gestion_pfe.enseignant</field>
+        <field name="arch" type="xml">
+            <tree string="Enseignants">
+                <field name="name"/>
+                <field name="email"/>
+                <field name="departement_id"/>
+                <field name="disponibilite" widget="boolean_toggle"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_enseignant_form" model="ir.ui.view">
+        <field name="name">gestion_pfe.enseignant.form</field>
+        <field name="model">gestion_pfe.enseignant</field>
+        <field name="arch" type="xml">
+            <form string="Enseignant">
+                <sheet>
+                    <div class="oe_button_box" name="button_box">
+                        <button name="action_view_stages" type="object" class="oe_stat_button" icon="fa-graduation-cap">
+                            <field name="stage_count" widget="statinfo" string="Stages encadrés"/>
+                        </button>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="nom"/>
+                            <field name="prenom"/>
+                            <field name="email"/>
+                        </group>
+                        <group>
+                            <field name="user_id"/>
+                            <field name="departement_id"/>
+                            <field name="specialite"/>
+                            <field name="disponibilite"/>
+                        </group>
+                    </group>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_enseignant_all" model="ir.actions.act_window">
+        <field name="name">Enseignants</field>
+        <field name="res_model">gestion_pfe.enseignant</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <record id="action_enseignant_stages" model="ir.actions.act_window">
+        <field name="name">Stages de l'enseignant</field>
+        <field name="res_model">gestion_pfe.stage</field>
+        <field name="view_mode">tree,form</field>
+        <field name="domain">[('encadrant_id', '=', active_id)]</field>
+        <field name="context">{'default_encadrant_id': active_id}</field>
+    </record>
+
+    <menuitem id="menu_pfe_enseignant" name="Enseignants" parent="menu_pfe_acteurs" action="action_enseignant_all" sequence="10"/>
+</odoo>

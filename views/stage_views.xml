@@ -1,0 +1,150 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_stage_tree" model="ir.ui.view">
+        <field name="name">gestion_pfe.stage.tree</field>
+        <field name="model">gestion_pfe.stage</field>
+        <field name="arch" type="xml">
+            <tree string="Stages PFE" decoration-success="statut=='soutenu'" decoration-info="statut=='planifie'" decoration-warning="statut=='en_cours'">
+                <field name="titre"/>
+                <field name="etudiant_id"/>
+                <field name="encadrant_id"/>
+                <field name="statut"/>
+                <field name="date_soutenance" optional="show"/>
+                <field name="salle_id" optional="hide"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_stage_kanban" model="ir.ui.view">
+        <field name="name">gestion_pfe.stage.kanban</field>
+        <field name="model">gestion_pfe.stage</field>
+        <field name="arch" type="xml">
+            <kanban string="Stages PFE" default_group_by="statut">
+                <field name="titre"/>
+                <field name="etudiant_id"/>
+                <field name="encadrant_id"/>
+                <field name="date_soutenance"/>
+                <field name="statut"/>
+                <templates>
+                    <t t-name="kanban-box">
+                        <div t-attf-class="oe_kanban_card oe_kanban_global_click #{record.statut.raw_value == 'soutenu' ? 'oe_kanban_color_4' : ''}">
+                            <div class="o_kanban_record_top">
+                                <div class="o_kanban_record_headings">
+                                    <strong class="o_kanban_record_title"><field name="titre"/></strong>
+                                </div>
+                            </div>
+                            <div class="o_kanban_record_body">
+                                <field name="etudiant_id"/><br/>
+                                <field name="encadrant_id"/>
+                            </div>
+                            <div class="o_kanban_record_bottom">
+                                <div class="oe_kanban_bottom_left">
+                                    <field name="date_soutenance" widget="datetime"/>
+                                </div>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="view_stage_form" model="ir.ui.view">
+        <field name="name">gestion_pfe.stage.form</field>
+        <field name="model">gestion_pfe.stage</field>
+        <field name="arch" type="xml">
+            <form string="Détails du Stage PFE">
+                <header>
+                    <button name="action_valider" string="Valider le sujet" type="object" class="btn-primary" attrs="{'invisible': [('statut', 'not in', ['brouillon', 'propose'])]}"/>
+                    <button name="%(action_planning_wizard)d" string="Planifier la soutenance" type="action" class="btn-secondary" attrs="{'invisible': [('statut', '!=', 'valide')]}"/>
+                    <field name="statut" widget="statusbar" statusbar_visible="brouillon,propose,valide,en_cours,planifie,soutenu"/>
+                </header>
+                <sheet>
+                    <div class="oe_title">
+                        <h1><field name="titre" placeholder="Titre du projet..."/></h1>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="etudiant_id"/>
+                            <!-- L'attribut 'related' a été retiré car il est déjà dans le modèle Python -->
+                            <field name="filiere_id" readonly="1"/>
+                            <field name="encadrant_departement_id" invisible="1"/>
+                            <field name="entreprise_id"/>
+                        </group>
+                        <group>
+                            <field name="encadrant_id"/>
+                            <field name="date_debut"/>
+                            <field name="date_fin"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="theme" nolabel="1" placeholder="Description détaillée du sujet..."/>
+                    </group>
+                    <notebook>
+                        <page string="Planification de la Soutenance" attrs="{'invisible': [('statut', 'not in', ['planifie', 'soutenu'])]}">
+                            <group>
+                                <group>
+                                    <field name="date_soutenance"/>
+                                    <field name="salle_id"/>
+                                </group>
+                                <group>
+                                    <field name="jury_ids" widget="many2many_tags" domain="[('departement_id', '=', encadrant_departement_id), ('id', '!=', encadrant_id)]"/>
+                                </group>
+                            </group>
+                        </page>
+                        <!-- LIGNE CORRIGÉE : 'stat' a été remplacé par 'statut' -->
+                        <page string="Évaluation" attrs="{'invisible': [('statut', '!=', 'soutenu')]}">
+                            <group>
+                                <field name="note_finale"/>
+                            </group>
+                        </page>
+                    </notebook>
+                </sheet>
+                <div class="oe_chatter">
+                    <field name="message_follower_ids"/>
+                    <field name="activity_ids"/>
+                    <field name="message_ids"/>
+                </div>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_stage_calendar" model="ir.ui.view">
+        <field name="name">gestion_pfe.stage.calendar</field>
+        <field name="model">gestion_pfe.stage</field>
+        <field name="arch" type="xml">
+            <calendar string="Calendrier des Soutenances" date_start="date_soutenance" date_stop="date_fin_soutenance" color="salle_id" mode="month">
+                <field name="titre"/>
+                <field name="etudiant_id"/>
+                <field name="salle_id"/>
+            </calendar>
+        </field>
+    </record>
+
+    <record id="view_stage_graph" model="ir.ui.view">
+        <field name="name">gestion_pfe.stage.graph</field>
+        <field name="model">gestion_pfe.stage</field>
+        <field name="arch" type="xml">
+            <graph string="Statistiques des Stages PFE" type="bar">
+                <field name="statut" type="row"/>
+                <field name="id" type="measure"/>
+            </graph>
+        </field>
+    </record>
+
+    <record id="action_stage_all" model="ir.actions.act_window">
+        <field name="name">Tous les Stages PFE</field>
+        <field name="res_model">gestion_pfe.stage</field>
+        <field name="view_mode">kanban,tree,form,calendar,graph</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Créez votre premier Stage PFE
+            </p>
+        </field>
+    </record>
+
+    <menuitem id="menu_pfe_root" name="Gestion des PFE" sequence="10" web_icon="gestion_pfe,static/description/icon.png"/>
+    <menuitem id="menu_pfe_stages" name="Stages" parent="menu_pfe_root" sequence="10" action="action_stage_all"/>
+    <menuitem id="menu_pfe_acteurs" name="Acteurs" parent="menu_pfe_root" sequence="20"/>
+    <menuitem id="menu_pfe_configuration" name="Configuration" parent="menu_pfe_root" sequence="30"/>
+</odoo>

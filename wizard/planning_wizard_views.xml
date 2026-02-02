@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <!-- Vue Formulaire (Form) pour l'Assistant de Planification -->
+    <record id="view_planning_wizard_form" model="ir.ui.view">
+        <field name="name">gestion_pfe.planning.wizard.form</field>
+        <field name="model">gestion_pfe.planning.wizard</field>
+        <field name="arch" type="xml">
+            <form string="Génération du Planning des Soutenances">
+                <group>
+                    <field name="departement_id"/>
+                    <field name="date_debut"/>
+                    <field name="date_fin"/>
+                    <field name="heure_debut"/>
+                    <field name="heure_fin"/>
+                    <field name="duree_soutenance"/>
+                </group>
+                
+                <notebook>
+                    <page string="Résultats">
+                        <group>
+                            <field name="stages_planifies_ids" readonly="1">
+                                <tree>
+                                    <field name="titre"/>
+                                    <field name="etudiant_id"/>
+                                    <field name="date_soutenance"/>
+                                    <field name="salle_id"/>
+                                </tree>
+                            </field>
+                        </group>
+                        <group>
+                            <field name="stages_non_planifies_ids" readonly="1">
+                                <tree>
+                                    <field name="titre"/>
+                                    <field name="etudiant_id"/>
+                                </tree>
+                            </field>
+                        </group>
+                    </page>
+                </notebook>
+
+                <footer>
+                    <button name="action_planifier" string="Générer le Planning" type="object" class="btn-primary"/>
+                    <button string="Annuler" class="btn-secondary" special="cancel"/>
+                </footer>
+            </form>
+        </field>
+    </record>
+
+    <!-- Action pour ouvrir le wizard -->
+    <record id="action_planning_wizard" model="ir.actions.act_window">
+        <field name="name">Générer le Planning des Soutenances</field>
+        <field name="res_model">gestion_pfe.planning.wizard</field>
+        <field name="view_mode">form</field>
+        <field name="target">new</field>
+    </record>
+
+    <!-- Éléments de Menu pour accéder à l'assistant -->
+    <menuitem id="menu_pfe_planning" name="Planification" parent="menu_pfe_root" sequence="25"/>
+    <menuitem id="menu_pfe_planning_wizard" name="Générer le Planning" parent="menu_pfe_planning" action="action_planning_wizard" sequence="10"/>
+</odoo>

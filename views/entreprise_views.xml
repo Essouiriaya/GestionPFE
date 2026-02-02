@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_entreprise_tree" model="ir.ui.view">
+        <field name="name">gestion_pfe.entreprise.tree</field>
+        <field name="model">gestion_pfe.entreprise</field>
+        <field name="arch" type="xml">
+            <tree string="Entreprises">
+                <field name="nom"/>
+                <field name="secteur"/>
+                <field name="contact"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_entreprise_form" model="ir.ui.view">
+        <field name="name">gestion_pfe.entreprise.form</field>
+        <field name="model">gestion_pfe.entreprise</field>
+        <field name="arch" type="xml">
+            <form string="Entreprise">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="nom"/>
+                            <field name="secteur"/>
+                        </group>
+                        <group>
+                            <field name="adresse"/>
+                            <field name="contact"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Stages proposés">
+                            <field name="stage_ids">
+                                <tree>
+                                    <field name="titre"/>
+                                    <field name="etudiant_id"/>
+                                    <field name="statut"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_entreprise_all" model="ir.actions.act_window">
+        <field name="name">Entreprises</field>
+        <field name="res_model">gestion_pfe.entreprise</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_pfe_entreprise" name="Entreprises" parent="menu_pfe_acteurs" action="action_entreprise_all" sequence="30"/>
+</odoo>

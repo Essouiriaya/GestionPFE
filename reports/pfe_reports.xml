@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <data>
+        <report
+            id="report_planning_pfe"
+            model="gestion_pfe.stage"
+            string="Planning des Soutenances PFE"
+            report_type="qweb-pdf"
+            name="gestion_pfe.report_planning_template"
+            file="gestion_pfe.report_planning_template"
+            print_report_name="'Planning_Soutenances_' + (object and object[0].encadrant_departement_id.nom or 'Tous départements')"
+        />
+    </data>
+</odoo>

@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_departement_tree" model="ir.ui.view">
+        <field name="name">gestion_pfe.departement.tree</field>
+        <field name="model">gestion_pfe.departement</field>
+        <field name="arch" type="xml">
+            <tree string="Départements">
+                <field name="nom"/>
+                <field name="chef_id"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_departement_form" model="ir.ui.view">
+        <field name="name">gestion_pfe.departement.form</field>
+        <field name="model">gestion_pfe.departement</field>
+        <field name="arch" type="xml">
+            <form string="Département">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="nom"/>
+                            <field name="chef_id"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Enseignants">
+                            <field name="enseignant_ids">
+                                <tree>
+                                    <field name="name"/>
+                                    <field name="email"/>
+                                    <field name="specialite"/>
+                                </tree>
+                            </field>
+                        </page>
+                        <page string="Filières">
+                            <field name="filiere_ids">
+                                <tree>
+                                    <field name="nom"/>
+                                    <field name="code"/>
+                                </tree>
+                            </field>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_departement_all" model="ir.actions.act_window">
+        <field name="name">Départements</field>
+        <field name="res_model">gestion_pfe.departement</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_pfe_departement" name="Départements" parent="menu_pfe_configuration" action="action_departement_all" sequence="10"/>
+</odoo>

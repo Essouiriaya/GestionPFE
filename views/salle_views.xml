@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="view_salle_tree" model="ir.ui.view">
+        <field name="name">gestion_pfe.salle.tree</field>
+        <field name="model">gestion_pfe.salle</field>
+        <field name="arch" type="xml">
+            <tree string="Salles">
+                <field name="name"/>
+                <field name="departement_id"/>
+                <field name="capacite"/>
+            </tree>
+        </field>
+    </record>
+
+    <record id="view_salle_form" model="ir.ui.view">
+        <field name="name">gestion_pfe.salle.form</field>
+        <field name="model">gestion_pfe.salle</field>
+        <field name="arch" type="xml">
+            <form string="Salle">
+                <sheet>
+                    <group>
+                        <group>
+                            <field name="name"/>
+                            <field name="departement_id"/>
+                        </group>
+                        <group>
+                            <field name="capacite"/>
+                        </group>
+                    </group>
+                    <group>
+                        <field name="equipements" nolabel="1"/>
+                    </group>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="action_salle_all" model="ir.actions.act_window">
+        <field name="name">Salles</field>
+        <field name="res_model">gestion_pfe.salle</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <menuitem id="menu_pfe_salle" name="Salles" parent="menu_pfe_configuration" action="action_salle_all" sequence="20"/>
+</odoo>

@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <template id="report_planning_template">
+        <t t-call="web.basic_layout">
+            <div class="o_report_layout_container">
+                <style>
+                    .header, .footer {
+                        display: none !important;
+                    }
+
+                    .page {
+                        margin-top: 0 !important;
+                        padding-top: 0 !important;
+                    }
+
+                    .custom-header {
+                        display: table;
+                        width: 100%;
+                        border-bottom: 2px solid #555;
+                        margin-bottom: 15px;
+                        padding-bottom: 10px;
+                    }
+
+                    .custom-header .left,
+                    .custom-header .center,
+                    .custom-header .right {
+                        display: table-cell;
+                        vertical-align: middle;
+                        width: 33%;
+                    }
+
+                    .custom-header .center {
+                        text-align: center;
+                    }
+
+                    .custom-header img {
+                        height: 65px;
+                    }
+
+                    table {
+                        width: 100%;
+                        border-collapse: collapse;
+                        font-size: 12px;
+                    }
+
+                    th, td {
+                        border: 1px solid #ddd;
+                        padding: 8px;
+                        text-align: left;
+                    }
+
+                    th {
+                        background-color: #f2f2f2;
+                        font-weight: bold;
+                    }
+
+                    h2 {
+                        text-align: center;
+                        margin-top: 0;
+                    }
+                </style>
+
+                <div class="custom-header">
+                    <div class="left">
+                        <img src="/gestion_pfe/static/src/img/ensah.png"/>
+                    </div>
+
+                    <div class="center">
+                        <h2 style="margin:0; font-size:15px; font-weight:700;">
+                            UNIVERSITÉ ABDELMALEK ESSAADI
+                        </h2>
+                        <h3 style="margin:2px 0 0 0; font-size:12px;">
+                            ÉCOLE NATIONALE DES SCIENCES APPLIQUÉES D'AL HOCEIMA
+                        </h3>
+                    </div>
+
+                    <div class="right" style="text-align:right;">
+                        <img src="/gestion_pfe/static/src/img/uae.png"/>
+                    </div>
+                </div>
+
+                <div class="page" style="padding-top: 10px;">
+                    <h2>Planning des Soutenances PFE</h2>
+
+                    <t t-set="dept_name" t-value="docs and docs[0].encadrant_departement_id.nom or 'Tous départements'"/>
+                    <p><strong>Département:</strong> <span t-esc="dept_name"/></p>
+
+                    <table class="table table-condensed">
+                        <thead>
+                            <tr>
+                                <th style="width: 10%;">Date et Heure</th>
+                                <th style="width: 25%;">Sujet</th>
+                                <th style="width: 15%;">Étudiant</th>
+                                <th style="width: 10%;">Filière</th>
+                                <th style="width: 10%;">Salle</th>
+                                <th style="width: 15%;">Encadrant</th>
+                                <th style="width: 7.5%;">Jury 1</th>
+                                <th style="width: 7.5%;">Jury 2</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <t t-foreach="docs.sorted('date_soutenance')" t-as="stage">
+                                <tr>
+                                    <td><span t-field="stage.date_soutenance"/></td>
+                                    <td><span t-field="stage.titre"/></td>
+                                    <td><span t-field="stage.etudiant_id.name"/></td>
+                                    <td><span t-field="stage.filiere_id.nom"/></td>
+                                    <td><span t-field="stage.salle_id.name"/></td>
+                                    <td><span t-field="stage.encadrant_id.name"/></td>
+                                    <td>
+                                        <t t-if="stage.jury_ids">
+                                            <span t-field="stage.jury_ids[0].name"/>
+                                        </t>
+                                    </td>
+                                    <td>
+                                        <t t-if="len(stage.jury_ids) > 1">
+                                            <span t-field="stage.jury_ids[1].name"/>
+                                        </t>
+                                    </td>
+                                </tr>
+                            </t>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </t>
+    </template>
+</odoo>
